@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const grid = document.querySelector(".grid");
   const scoreDisplay = document.querySelector("span");
   const startBtn = document.querySelector(".start");
@@ -113,20 +112,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", control);
   startBtn.addEventListener("click", startGame);
+
+  // --- BOTÕES PARA CELULAR (agora funcionam) ---
+  document.getElementById("up").addEventListener("click", () => {
+    if (direction !== width) direction = -width;
+  });
+
+  document.getElementById("down").addEventListener("click", () => {
+    if (direction !== -width) direction = width;
+  });
+
+  document.getElementById("left").addEventListener("click", () => {
+    if (direction !== 1) direction = -1;
+  });
+
+  document.getElementById("right").addEventListener("click", () => {
+    if (direction !== -1) direction = 1;
+  });
 });
 
-document.getElementById("up").addEventListener("click", () => {
-  if (direction !== width) direction = -width;
-});
 
-document.getElementById("down").addEventListener("click", () => {
-  if (direction !== -width) direction = width;
-});
-
-document.getElementById("left").addEventListener("click", () => {
-  if (direction !== 1) direction = -1;
-});
-
-document.getElementById("right").addEventListener("click", () => {
-  if (direction !== -1) direction = 1;
-});
